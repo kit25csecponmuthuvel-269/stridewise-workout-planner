@@ -46,9 +46,9 @@ function Label({ children }: { children: React.ReactNode }) {
 }
 
 function Index() {
-  const [goal, setGoal] = useState(goals[0]);
-  const [level, setLevel] = useState(levels[0]);
-  const [equipment, setEquipment] = useState(equipments[0]);
+  const [goal, setGoal] = useState<string>("Build muscle");
+  const [level, setLevel] = useState<string>("Beginner");
+  const [equipment, setEquipment] = useState<string>("Full gym");
   const [days, setDays] = useState(4);
   const [minutes, setMinutes] = useState(45);
   const [notes, setNotes] = useState("");
