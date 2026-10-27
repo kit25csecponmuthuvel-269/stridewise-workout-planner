@@ -132,6 +132,27 @@
   --sidebar-ring: oklch(0.551 0.027 264.364);
 }
 
+:root {
+  --background: oklch(0.16 0.01 150);
+  --foreground: oklch(0.96 0.01 120);
+  --card: oklch(0.21 0.012 150);
+  --card-foreground: oklch(0.96 0.01 120);
+  --primary: oklch(0.9 0.22 128);
+  --primary-foreground: oklch(0.16 0.01 150);
+  --muted: oklch(0.26 0.012 150);
+  --muted-foreground: oklch(0.7 0.02 130);
+  --border: oklch(0.32 0.015 150);
+  --input: oklch(0.32 0.015 150);
+  --ring: oklch(0.9 0.22 128);
+  --font-display: "Bebas Neue", sans-serif;
+  --font-body: "Barlow", sans-serif;
+}
+
+@theme inline {
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
@@ -140,5 +161,17 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-body);
+    background-image: radial-gradient(circle at 85% -10%, color-mix(in oklab, var(--primary) 18%, transparent), transparent 45%);
+    min-height: 100vh;
   }
 }
+
+.plan h2 { font-family: var(--font-display); font-size: 1.9rem; letter-spacing: .03em; color: var(--primary); margin: 2rem 0 .75rem; }
+.plan h3 { font-weight: 700; margin: 1rem 0 .5rem; }
+.plan p, .plan li { color: var(--muted-foreground); line-height: 1.65; }
+.plan strong { color: var(--foreground); }
+.plan ul { list-style: disc; padding-left: 1.25rem; margin: .5rem 0; }
+.plan table { width: 100%; border-collapse: collapse; margin: .75rem 0; font-size: .95rem; }
+.plan th { text-align: left; background: var(--muted); padding: .5rem .75rem; font-weight: 600; }
+.plan td { border-top: 1px solid var(--border); padding: .5rem .75rem; }
